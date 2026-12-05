@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysicsLab — интерактивная физика для 9 класса</title>
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#experiments">Эксперименты</a>
+        <a href="#how">Как это работает</a>
+        <a href="#compare">Сравнение</a>
+      </nav>
+      <a href="#experiments" class="btn btn--small">Начать</a>
+    </div>
+  </header>
+
+  <!-- ===== ГЕРОЙ ===== -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <div class="badge">9 класс · физика · без установки</div>
+        <h1 class="hero__title">От «не понимаю»<br>к <em>«получилось»</em></h1>
+        <p class="hero__subtitle">
+          PhysicsLab помогает разобраться в теме через игру: тянешь шарик, крутишь
+          ползунки — видишь, как работает формула. Ошибаешься — получаешь разбор,
+          где именно и почему.
+        </p>
+        <div class="hero__actions">
+          <a href="#experiments" class="btn">Выбрать эксперимент</a>
+          <a href="#how" class="btn btn--ghost">Как это работает →</a>
+        </div>
+        <div class="hero__stats">
+         <div><strong>5 экспериментов</strong><span>маятник, пружина, падение, плавление, электричество</span></div>
+          <div><strong>Пошаговый разбор</strong><span>где ошибся и почему</span></div>
+          <div><strong>Программа РБ</strong><span>9 класс, физика</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="chat__bubble chat__bubble--bot">
+              Привет! Я PhysicsLab. Помогу разобраться в физике через игру.
+            </div>
+            <div class="chat__bubble chat__bubble--bot">
+              <strong>Что будем изучать?</strong>
+              <div class="chat__chips">
+                <span class="active">Маятник</span><span>Закон Гука</span><span>Падение</span>
+              </div>
+            </div>
+            <div class="chat__bubble chat__bubble--user">Выбрать эксперимент →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЭКСПЕРИМЕНТЫ ===== -->
+  <section id="experiments" class="section">
+    <div class="container">
+      <span class="section__label">Эксперименты</span>
+      <h2 class="section__title">Выбери, с чего начать</h2>
+      <p class="section__lead">
+        Каждый эксперимент — это симуляция с ручным управлением: тяни шарик,
+        крути ползунки — и сразу видишь физику. Затем задача и пошаговый разбор.
+      </p>
+      
+      <!-- Сетка карточек -->
+      <div class="exp-grid">
+        <a href="pendulum.html" class="exp-card">
+          <div class="exp-card__icon">🕰️</div>
+          <h3>Маятник</h3>
+          <p>Период, длина нити, гравитация. Потяни шарик и отпусти — он качнётся из этого положения.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        
+        <a href="hooke.html" class="exp-card">
+  <div class="exp-card__icon">🪀</div>
+  <h3>Закон Гука</h3>
+  <p>Сила упругости, жёсткость, удлинение. Потяни груз вниз — пружина растянется и заколеблется.</p>
+  <span class="exp-card__link">Открыть эксперимент</span>
+</a>
+        
+        <a href="fall.html" class="exp-card">
+          <div class="exp-card__icon">🍎</div>
+          <h3>Свободное падение</h3>
+          <p>Ускорение, высота, время полёта. Потяни шарик вверх и отпусти — он полетит вниз.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        
+        <a href="melting.html" class="exp-card">
+          <div class="exp-card__icon">🧊</div>
+          <h3>Плавление</h3>
+          <p>Нагревай лёд — он плавится при 0 °C, вода греется и кипит при 100 °C. Q = c·m·Δt, Q = λ·m.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        <a href="electricity.html" class="exp-card">
+  <div class="exp-card__icon">⚡</div>
+  <h3>Электричество</h3>
+  <p>Напряжение, сопротивление, сила тока. Закон Ома I = U / R, мощность P = U · I.</p>
+  <span class="exp-card__link">Открыть эксперимент</span>
+</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАК ЭТО РАБОТАЕТ ===== -->
+  <section id="how" class="section" style="padding-top:0">
+    <div class="container">
+      <span class="section__label">Как это работает</span>
+      <h2 class="section__title">Симуляция → задача → разбор → прогресс</h2>
+      <div class="flow">
+        <div class="flow__step">
+          <span class="flow__num">01</span>
+          <h3>Симуляция</h3>
+          <p>Тянешь шарик, крутишь ползунки — объект сразу реагирует.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__step">
+          <span class="flow__num">02</span>
+          <h3>Задача</h3>
+          <p>Решаешь задачу по теме сам, без подсказок.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__step">
+          <span class="flow__num">03</span>
+          <h3>Разбор</h3>
+          <p>Ошибся — пошагово объясняем, где и почему.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__step">
+          <span class="flow__num">04</span>
+          <h3>Прогресс</h3>
+          <p>Видишь освоенные темы и пробелы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== СРАВНЕНИЕ ===== -->
+  <section id="compare" class="section" style="padding-top:0">
+    <div class="container">
+      <span class="section__label">Честно</span>
+      <h2 class="section__title">Чем мы отличаемся</h2>
+      <div class="compare">
+        <div class="compare__item">
+          <h3>PhET</h3>
+          <p>Отличные симуляции, но на английском, не привязаны к программе РБ, нет разбора задач.</p>
+        </div>
+        <div class="compare__item">
+          <h3>ЯКласс</h3>
+          <p>Огромная база, но российская программа, фокус на решении, а не на опытах.</p>
+        </div>
+        <div class="compare__item">
+          <h3>Физикон</h3>
+          <p>Виртуальные лабораторные, но B2B для школ, платно и не под Беларусь.</p>
+        </div>
+        <div class="compare__item compare__item--accent">
+          <h3>PhysicsLab</h3>
+          <p>4 интерактивные лаборатории + пошаговый разбор + программа Беларуси.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container cta__inner">
+      <h2>Готов разобраться в физике?</h2>
+      <p>Открой любой эксперимент, потяни шарик — и посмотри, как физика оживает.</p>
+      <a href="#experiments" class="btn btn--large">Выбрать эксперимент</a>
+      <span class="cta__note">Бесплатно · 5 экспериментов · 9 класс</span>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </div>
+      <p>Учебный проект · 2026 · Минск</p>
+      <p class="footer__small">Space Grotesk + Inter · Classic Blue</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

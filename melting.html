@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Плавление — PhysicsLab</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+  <a href="pendulum.html">Маятник</a>
+  <a href="hooke.html">Закон Гука</a>
+  <a href="fall.html">Падение</a>
+  <a href="melting.html" class="active">Плавление</a>
+  <a href="electricity.html">Электричество</a>
+</nav>
+      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+    </div>
+  </header>
+
+  <section class="sim-hero">
+    <div class="container">
+      <div class="sim-hero__top">
+        <span class="sim-hero__breadcrumb"><a href="index.html">Главная</a> / Эксперименты / Плавление</span>
+      </div>
+      <h1 class="sim-hero__title">Плавление</h1>
+      <p class="sim-hero__lead">
+        Нагревай лёд — смотри, как он плавится при 0 °C, а потом вода нагревается.
+        Меняй массу и мощность нагревателя. Формула: Q = c·m·Δt и Q = λ·m.
+      </p>
+      <nav class="exp-switch">
+        <a href="pendulum.html">🕰️ Маятник</a>
+        <a href="hooke.html">🪀 Закон Гука</a>
+        <a href="fall.html">🍎 Падение</a>
+        <a href="melting.html" class="active">🧊 Плавление</a>
+        <a href="electricity.html">⚡ Электричество</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sim">
+    <div class="container">
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-panel__head">
+            <h3>Симуляция</h3>
+            <div class="sim-panel__actions">
+              <button id="heatBtn" class="chip-btn chip-btn--primary" type="button">🔥 Нагревать</button>
+              <button id="resetBtn" class="chip-btn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvas" class="sim-canvas" width="720" height="480"></canvas>
+          </div>
+          <div class="sim-canvas-hint">
+            🔥 <b>Нажми «Нагревать»</b> — температура растёт, лёд плавится, вода греется
+          </div>
+          <div class="sim-controls">
+            <label class="control">
+              <span class="control__label">Мощность нагревателя P <b><span id="pVal">500</span> Вт</b></span>
+              <input type="range" id="pSlider" min="100" max="2000" step="50" value="500">
+            </label>
+            <label class="control">
+              <span class="control__label">Масса льда m <b><span id="mVal">0.5</span> кг</b></span>
+              <input type="range" id="mSlider" min="0.1" max="2" step="0.05" value="0.5">
+            </label>
+          </div>
+          <div class="sim-output">
+  <span>Температура:</span> <b><span id="tempLive">-10.0</span> °C</b>
+  <span>Состояние:</span> <span><span id="phaseLive">лёд</span></span>
+  <span>Испарено:</span> <span><span id="evapLive">0</span>%</span>
+  <span>Q = c·m·Δt · Q = λ·m · Q = L·m</span>
+</div>
+        </div>
+
+        <div class="side">
+          <div class="task-card">
+            <div class="task" id="taskBox">
+              <span class="task__tag">Задача по теме</span>
+              <h3 id="taskTitle">…</h3>
+              <p id="taskText">…</p>
+              <div class="task__options" id="taskOptions"></div>
+              <div class="task__feedback" id="taskFeedback"></div>
+              <button class="btn btn--small task__next" id="taskNext" type="button">Следующая задача →</button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-card__head">
+              <span class="task__tag" style="margin:0">Прогресс</span>
+              <b><span id="progressDone">0</span> / <span id="progressTotal">4</span></b>
+            </div>
+              <div class="cheatsheet">
+            <h4>Шпаргалка: Плавление</h4>
+            <div class="cheatsheet__block">
+              <strong>Нагрев и плавление:</strong>
+              <p><span class="cheatsheet__formula">Q = c · m · Δt</span><br>
+              <span class="cheatsheet__formula">Q = λ · m</span></p>
+              <p><b>Q</b> — количество теплоты (Дж)<br><b>c</b> — удельная теплоёмкость (Дж/(кг·°C))<br><b>m</b> — масса (кг)<br><b>Δt</b> — изменение температуры (°C)<br><b>λ</b> — удельная теплота плавления (Дж/кг)</p>
+            </div>
+            <div class="cheatsheet__block">
+              <strong>Кипение и испарение:</strong>
+              <p><span class="cheatsheet__formula">Q = L · m</span></p>
+              <p><b>L</b> — удельная теплота парообразования (Дж/кг).</p>
+            </div>
+            <div class="cheatsheet__block">
+              <strong>Свойства:</strong>
+              <p>• Лёд плавится при 0 °C, вода кипит при 100 °C (при норм. давлении).<br>• Во время плавления и кипения температура <b>не меняется</b>, пока вещество полностью не перейдёт в другое состояние.</p>
+            </div>
+          </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+           <ul class="progress-list"></ul>
+            <button id="resetProgressBtn" class="chip-btn" type="button">Сбросить прогресс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <script src="sim-common.js"></script>
+  <script src="sim-melting.js"></script>
+</body>
+</html>
