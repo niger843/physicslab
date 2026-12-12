@@ -1,6 +1,5 @@
 /* =========================================================
    PhysicsLab — общие утилиты, прогресс, грамоты
-   Список тем строится автоматически из ALL_TOPICS.
    ========================================================= */
 (function (global) {
   'use strict';
@@ -24,9 +23,7 @@
   }
 
   // ---- ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ О ТЕМАХ ----
-  // Порядок здесь = порядок отображения в сайдбаре.
-  // Добавили новую лабораторию — просто добавьте объект сюда.
-   const ALL_TOPICS = [
+  const ALL_TOPICS = [
     { id: 'pendulum', title: 'Маятник' },
     { id: 'hooke',    title: 'Закон Гука' },
     { id: 'fall',     title: 'Свободное падение' },
@@ -48,9 +45,6 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {}
   }
 
-  // ---- АВТОМАТИЧЕСКАЯ ОТРИСОВКА СПИСКА ТЕМ ----
-  // Строит <li> внутри каждого .progress-list на странице.
-  // Затирает ручные <li> (их больше не должно быть в HTML).
   function renderProgressList() {
     $$('.progress-list').forEach((list) => {
       list.innerHTML = '';
@@ -63,9 +57,54 @@
     });
   }
 
+  function checkFullProgress() {
+    const done = loadProgress();
+    if (done.length === ALL_TOPIC_IDS.length) {
+      if (!localStorage.getItem('physicslab_full_cert_shown')) {
+        localStorage.setItem('physicslab_full_cert_shown', 'true');
+        setTimeout(() => showCertificate('full'), 1500);
+      }
+    }
+  }
+
+  function markTopicDone(topic) {
+    const arr = loadProgress();
+    if (!arr.includes(topic)) {
+      arr.push(topic);
+      saveProgress(arr);
+    }
+    renderProgressUI();
+    checkFullProgress();
+  }
+
+  function renderProgressUI() {
+    renderProgressList();
+    const done = loadProgress();
+    const doneEl = $('#progressDone');
+    const totalEl = $('#progressTotal');
+    const fillEl = $('#progressFill');
+    if (doneEl) doneEl.textContent = done.length;
+    if (totalEl) totalEl.textContent = ALL_TOPIC_IDS.length;
+    if (fillEl) fillEl.style.width = (done.length / ALL_TOPIC_IDS.length * 100) + '%';
+    $$('.progress-list li').forEach((li) => {
+      li.classList.toggle('done', done.includes(li.dataset.topic));
+    });
+  }
+
+  function bindResetProgress() {
+    const btn = $('#resetProgressBtn');
+    if (btn) btn.addEventListener('click', () => {
+      saveProgress([]);
+      localStorage.removeItem('physicslab_full_cert_shown');
+      ALL_TOPIC_IDS.forEach((id) => {
+        localStorage.removeItem(`physicslab_task_cert_${id}`);
+      });
+      renderProgressUI();
+    });
+  }
+
   // ---- ГРАМОТЫ ----
   function showCertificate(type) {
-    // type: 'task' (за задачи в лаборатории) или 'full' (за весь прогресс)
     let modal = document.getElementById('certModal');
     if (!modal) {
       modal = document.createElement('div');
@@ -79,7 +118,7 @@
           <div class="cert-text" id="certText">Вы успешно справились с заданием!</div>
           <div class="cert-name" id="certName">Ученик 9 класса</div>
           <div class="cert-date" id="certDate"></div>
-          <div class="cert-seal">PhysicsLab<br>2025</div>
+          <div class="cert-seal">PhysicsLab<br>2026</div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -105,80 +144,37 @@
       iconEl.textContent = '🏆';
       titleEl.textContent = 'Отличная работа!';
       titleEl.style.color = '#E67E22';
-      textEl.textContent = 'Вы решили все задачи в этой лаборатории. Так держать!';
+      textEl.textContent = 'Вы без ошибок решили все задачи в этой лаборатории. Так держать!';
       dateEl.textContent = `Выдано: ${today}`;
     }
 
     modal.classList.add('show');
   }
 
-  function checkFullProgress() {
-    const done = loadProgress();
-    if (done.length === ALL_TOPIC_IDS.length) {
-      if (!localStorage.getItem('physicslab_full_cert_shown')) {
-        localStorage.setItem('physicslab_full_cert_shown', 'true');
-        setTimeout(() => showCertificate('full'), 1500);
-      }
-    }
-  }
-
-  function markTopicDone(topic) {
-    const arr = loadProgress();
-    if (!arr.includes(topic)) {
-      arr.push(topic);
-      saveProgress(arr);
-    }
-    renderProgressUI();
-    checkFullProgress();
-  }
-
-  function renderProgressUI() {
-    // 1) Сначала гарантируем, что <li> соответствуют ALL_TOPICS
-    renderProgressList();
-
-    // 2) Затем считаем и раскрашиваем
-    const done = loadProgress();
-    const doneEl = $('#progressDone');
-    const totalEl = $('#progressTotal');
-    const fillEl = $('#progressFill');
-    if (doneEl) doneEl.textContent = done.length;
-    if (totalEl) totalEl.textContent = ALL_TOPIC_IDS.length;
-    if (fillEl) fillEl.style.width = (done.length / ALL_TOPIC_IDS.length * 100) + '%';
-    $$('.progress-list li').forEach((li) => {
-      li.classList.toggle('done', done.includes(li.dataset.topic));
-    });
-  }
-
-  function bindResetProgress() {
-    const btn = $('#resetProgressBtn');
-    if (btn) btn.addEventListener('click', () => {
-      saveProgress([]);
-      localStorage.removeItem('physicslab_full_cert_shown');
-      // сбрасываем локальные флаги грамот за отдельные лаборатории
-      ALL_TOPIC_IDS.forEach((id) => {
-        localStorage.removeItem(`physicslab_task_cert_${id}`);
-      });
-      renderProgressUI();
-    });
-  }
-
   // ---- ЗАДАЧИ ----
-   function createTaskRunner(topic, tasks) {
-    // Перемешиваем задачи в случайном порядке
-    const shuffledTasks = [...tasks];
-    for (let i = shuffledTasks.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffledTasks[i], shuffledTasks[j]] = [shuffledTasks[j], shuffledTasks[i]];
-    }
-
+  function createTaskRunner(topic, tasks) {
     let idx = 0;
     let correctCount = 0;
+    
     const titleEl = $('#taskTitle');
     const textEl = $('#taskText');
     const optionsEl = $('#taskOptions');
     const feedbackEl = $('#taskFeedback');
     const nextBtn = $('#taskNext');
+    
     if (!titleEl || !optionsEl) return { render: () => {} };
+
+    // Создаем кнопку "Повторить", если её нет
+    let retryBtn = $('#taskRetry');
+    if (!retryBtn) {
+      retryBtn = document.createElement('button');
+      retryBtn.id = 'taskRetry';
+      retryBtn.className = 'btn btn--small';
+      retryBtn.style.cssText = 'background: #E74C3C; color: #fff; margin-right: 10px; display: none;';
+      retryBtn.textContent = 'Повторить';
+      nextBtn.parentNode.insertBefore(retryBtn, nextBtn);
+    }
+
     function render() {
       const data = tasks[idx];
       titleEl.textContent = data.title;
@@ -186,49 +182,76 @@
       feedbackEl.className = 'task__feedback';
       feedbackEl.innerHTML = '';
       nextBtn.classList.remove('show');
+      retryBtn.style.display = 'none';
       optionsEl.innerHTML = '';
 
       data.options.forEach((opt, i) => {
         const btn = document.createElement('button');
         btn.className = 'option';
         btn.textContent = opt.text;
-        btn.addEventListener('click', () => onAnswer(i, data));
+        btn.addEventListener('click', () => onAnswer(i, data, optionsEl, feedbackEl, nextBtn, retryBtn));
         optionsEl.appendChild(btn);
       });
     }
 
-    function onAnswer(chosenIdx, data) {
+    function onAnswer(chosenIdx, data, optionsEl, feedbackEl, nextBtn, retryBtn) {
       const buttons = $$('.option', optionsEl);
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (data.options[i].correct) b.classList.add('correct');
-      });
-      if (!data.options[chosenIdx].correct) buttons[chosenIdx].classList.add('wrong');
-
-      feedbackEl.classList.add('show');
+      
+      // Если ответ правильный
       if (data.options[chosenIdx].correct) {
-        feedbackEl.classList.add('task__feedback--ok');
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (data.options[i].correct) b.classList.add('correct');
+        });
+        
+        feedbackEl.classList.add('show', 'task__feedback--ok');
         feedbackEl.innerHTML = `<h4>✓ Верно!</h4>
           <ol>${data.explanation.map((e) => `<li>${e}</li>`).join('')}</ol>`;
-
+        
         correctCount++;
-        markTopicDone(topic);
-
+        
+        // Если это была последняя задача - засчитываем прогресс
         if (correctCount === tasks.length) {
+          markTopicDone(topic);
           const certKey = `physicslab_task_cert_${topic}`;
           if (!localStorage.getItem(certKey)) {
             localStorage.setItem(certKey, 'true');
             setTimeout(() => showCertificate('task'), 500);
           }
         }
+        
+        nextBtn.classList.add('show');
+        retryBtn.style.display = 'none';
+        
       } else {
-        feedbackEl.classList.add('task__feedback--fail');
-        feedbackEl.innerHTML = `<h4>✕ Ошибка — вот где именно</h4>
-          <ol>${data.explanation.map((e) => `<li>${e}</li>`).join('')}</ol>`;
+        // Если ответ неправильный - НЕ показываем правильный
+        buttons[chosenIdx].classList.add('wrong');
+        
+        feedbackEl.classList.add('show', 'task__feedback--fail');
+        
+        // Формируем подсказку (как решать)
+        let hintText = '<h4>✕ Ошибка. Давай разберемся:</h4><ol>';
+        data.explanation.forEach(step => {
+          // Немного скрываем сам ответ в тексте (опционально)
+          hintText += `<li>${step}</li>`;
+        });
+        hintText += '</ol><p style="margin-top:10px; font-weight:bold; color:#E74C3C;">Попробуй решить еще раз, используя эти шаги.</p>';
+        
+        feedbackEl.innerHTML = hintText;
+        
+        // Показываем кнопку "Повторить"
+        retryBtn.style.display = 'inline-flex';
+        nextBtn.classList.remove('show');
+        
+        // Блокируем кнопки, чтобы нельзя было спамить
+        buttons.forEach(b => b.disabled = true);
       }
-
-      nextBtn.classList.add('show');
     }
+
+    // Обработчик для кнопки "Повторить"
+    retryBtn.addEventListener('click', () => {
+      render(); // Просто перерисовываем ту же задачу
+    });
 
     nextBtn?.addEventListener('click', () => {
       idx = (idx + 1) % tasks.length;
@@ -239,7 +262,6 @@
     return { render };
   }
 
-  // Публичный API
   global.PL = {
     $, $$,
     ALL_TOPICS, ALL_TOPIC_IDS,
