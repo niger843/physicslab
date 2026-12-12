@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Электричество — PhysicsLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+        <a href="pendulum.html">Маятник</a>
+        <a href="hooke.html">Закон Гука</a>
+        <a href="fall.html">Падение</a>
+        <a href="melting.html">Плавление</a>
+        <a href="electricity.html" class="active">Электричество</a>
+      </nav>
+      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+    </div>
+  </header>
+
+  <!-- ===== ЗАГОЛОВОК ===== -->
+  <section class="sim-hero">
+    <div class="container">
+      <div class="sim-hero__top">
+        <span class="sim-hero__breadcrumb"><a href="index.html">Главная</a> / Эксперименты / Электричество</span>
+      </div>
+      <h1 class="sim-hero__title">Электричество</h1>
+      <p class="sim-hero__lead">
+        Меняй напряжение, сопротивление и тип соединения резисторов.
+        Смотри, как меняется общее сопротивление цепи, сила тока и мощность.
+      </p>
+      <nav class="exp-switch">
+        <a href="pendulum.html">🕰️ Маятник</a>
+        <a href="hooke.html">🪀 Закон Гука</a>
+        <a href="fall.html">🍎 Падение</a>
+        <a href="melting.html">🧊 Плавление</a>
+        <a href="electricity.html" class="active">⚡ Электричество</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===== СИМУЛЯЦИЯ ===== -->
+  <section class="sim">
+    <div class="container">
+      <div class="sim-grid">
+        
+        <!-- Левая колонка -->
+        <div class="sim-panel">
+          <div class="sim-panel__head">
+            <h3>Симуляция</h3>
+            <div class="sim-panel__actions">
+              <button id="addResBtn" class="chip-btn" type="button">+ Добавить R</button>
+              <button id="remResBtn" class="chip-btn" type="button">- Убрать R</button>
+              <button id="resetBtn" class="chip-btn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvas" class="sim-canvas" width="720" height="480"></canvas>
+          </div>
+          
+          <div class="sim-canvas-hint">
+            🔌 <b>Выбери тип соединения</b> и настрой параметры цепи
+          </div>
+          
+          <div class="sim-controls">
+            <div class="control">
+              <span class="control__label">Тип соединения</span>
+              <div style="display:flex; gap:10px; margin-top:5px;">
+                <button id="serialBtn" class="chip-btn active" type="button">Последовательное</button>
+                <button id="parallelBtn" class="chip-btn" type="button">Параллельное</button>
+              </div>
+            </div>
+            <label class="control">
+              <span class="control__label">Напряжение U <b><span id="uVal">12.0</span> В</b></span>
+              <input type="range" id="uSlider" min="1" max="24" step="0.5" value="12">
+            </label>
+            <label class="control">
+              <span class="control__label">Сопротивление R <b><span id="rVal">4.0</span> Ом</b></span>
+              <input type="range" id="rSlider" min="1" max="20" step="0.5" value="4">
+            </label>
+          </div>
+
+          <div class="sim-output">
+            <span>Ток:</span> <b><span id="iLive">3.00</span> А</b>
+            <span>Мощность:</span> <span><span id="pLive">36.0</span> Вт</span>
+            <span>I = U / R</span>
+          </div>
+        </div>
+
+       
+          <!-- Правая колонка -->
+        <div class="side">
+          
+          <!-- 1. Карточка с задачей -->
+          <div class="task-card">
+            <div class="task" id="taskBox">
+              <span class="task__tag">Задача по теме</span>
+              <h3 id="taskTitle">…</h3>
+              <p id="taskText">…</p>
+              <div class="task__options" id="taskOptions"></div>
+              <div class="task__feedback" id="taskFeedback"></div>
+              <button class="btn btn--small task__next" id="taskNext" type="button">Следующая задача →</button>
+            </div>
+          </div>
+<!-- 2. Шпаргалка (в стиле как на фото) -->
+          <div class="progress-card" style="background: transparent; border: 1px dashed var(--line); box-shadow: none; padding: 24px;">
+            <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--navy-900); display: flex; align-items: center; gap: 8px;">
+              <span>📖</span> Шпаргалка: Электричество
+            </h3>
+            
+            <div style="font-size: 14px; line-height: 1.6; color: var(--text);">
+              
+              <div style="margin-bottom: 5px;"><strong>Закон Ома:</strong></div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy-900);">
+                I = U / R
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+                I — сила тока (А)<br>
+                U — напряжение (В)<br>
+                R — сопротивление (Ом)
+              </p>
+               <div style="margin-bottom: 5px;"><strong>Мощность:</strong></div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy-900);">
+                P = U · I
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+                P — мощность (Вт)
+              </p>
+
+              <div style="margin-bottom: 5px;"><strong>Сопротивление проводника:</strong></div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy-900);">
+                R = ρ · L / S
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+                ρ — удельное сопротивление<br>
+                L — длина (м)<br>
+                S — площадь (мм²)
+              </p>
+
+              <div style="margin-bottom: 8px;"><strong>Свойства соединений:</strong></div>
+              <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); margin-bottom: 0; line-height: 1.6;">
+                <li style="margin-bottom: 6px;"><b>Последовательное:</b> I общ = I₁ = I₂, R общ = R₁ + R₂, U общ = U₁ + U₂.</li>
+                <li><b>Параллельное:</b> U общ = U₁ = U₂, 1/R общ = 1/R₁ + 1/R₂, I общ = I₁ + I₂.</li>
+              </ul>
+
+
+          <!-- 3. Карточка с прогрессом -->
+          <div class="progress-card">
+            <div class="progress-card__head">
+              <span class="task__tag" style="margin:0">Прогресс</span>
+              <b><span id="progressDone">0</span> / <span id="progressTotal">5</span></b>
+            </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+            <ul class="progress-list"></ul>
+            <button id="resetProgressBtn" class="chip-btn" type="button">Сбросить прогресс</button>
+          </div>
+
+          
+             
+            </div>
+          </div>
+
+        </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <!-- ПОДКЛЮЧАЕМ СКРИПТЫ -->
+  <script src="sim-common.js"></script>
+  <script src="sim-electricity.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Закон Гука — PhysicsLab</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+     <nav class="nav__links">
+  <a href="pendulum.html" >Маятник</a>
+  <a href="hooke.html" class="active">Закон Гука</a>
+  <a href="fall.html">Падение</a>
+  <a href="melting.html">Плавление</a>
+  <a href="electricity.html">Электричество</a>
+</nav>
+      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+    </div>
+  </header>
+
+  <section class="sim-hero">
+    <div class="container">
+      <div class="sim-hero__top">
+        <span class="sim-hero__breadcrumb"><a href="index.html">Главная</a> / Эксперименты / Закон Гука</span>
+      </div>
+      <h1 class="sim-hero__title">Закон Гука</h1>
+      <p class="sim-hero__lead">
+        Потяни груз вниз — пружина растянется. Отпусти — груз заколеблется.
+        Меняй жёсткость и массу, смотри, как меняется сила упругости.
+      </p>
+      <nav class="exp-switch">
+  <a href="pendulum.html">🕰️ Маятник</a>
+  <a href="hooke.html"class="active">🪀 Закон Гука </a>
+  <a href="fall.html">🍎 Падение</a>
+  <a href="melting.html">🧊 Плавление</a>
+  <a href="electricity.html">⚡ Электричество</a>
+</nav>
+    </div>
+  </section>
+
+  <section class="sim">
+    <div class="container">
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-panel__head">
+            <h3>Симуляция</h3>
+            <div class="sim-panel__actions">
+              <button id="resetBtn" class="chip-btn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvas" class="sim-canvas" width="720" height="480"></canvas>
+          </div>
+          <div class="sim-canvas-hint">
+            ✋ <b>Потяни груз</b> вниз или вверх — пружина растянется или сожмётся
+          </div>
+          <div class="sim-controls">
+            <label class="control">
+              <span class="control__label">Жёсткость k <b><span id="kVal">100</span> Н/м</b></span>
+              <input type="range" id="kSlider" min="20" max="300" step="5" value="100">
+            </label>
+            <label class="control">
+              <span class="control__label">Масса груза m <b><span id="mVal">1.0</span> кг</b></span>
+              <input type="range" id="mSlider" min="0.2" max="5" step="0.1" value="1">
+            </label>
+            <label class="control">
+              <span class="control__label">Удлинение в равновесии x <b><span id="xVal">0.10</span> м</b></span>
+              <input type="range" id="xSlider" min="0.02" max="0.5" step="0.01" value="0.1">
+            </label>
+          </div>
+          <div class="sim-output">
+            <span>F упр:</span> <b><span id="forceLive">10.0</span> Н</b>
+            <span>Вес mg:</span> <span><span id="weightLive">9.8</span> Н</span>
+            <span>F = k·x</span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="task-card">
+            <div class="task" id="taskBox">
+              <span class="task__tag">Задача по теме</span>
+              <h3 id="taskTitle">…</h3>
+              <p id="taskText">…</p>
+              <div class="task__options" id="taskOptions"></div>
+              <div class="task__feedback" id="taskFeedback"></div>
+              <button class="btn btn--small task__next" id="taskNext" type="button">Следующая задача →</button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-card__head">
+              <span class="task__tag" style="margin:0">Прогресс</span>
+              <b><span id="progressDone">0</span> / <span id="progressTotal">3</span></b>
+            </div>
+             <div class="cheatsheet">
+            <h4>Шпаргалка: Закон Гука</h4>
+            <div class="cheatsheet__block">
+              <strong>Закон Гука:</strong>
+              <p><span class="cheatsheet__formula">F = k · x</span></p>
+              <p><b>F</b> — сила упругости (Н)<br><b>k</b> — жёсткость пружины (Н/м)<br><b>x</b> — удлинение пружины (м)</p>
+            </div>
+            <div class="cheatsheet__block">
+              <strong>Свойства:</strong>
+              <p>• Сила упругости прямо пропорциональна удлинению: <b>F ~ x</b>.<br>• При постоянной силе: чем больше жёсткость <b>k</b>, тем меньше удлинение <b>x</b> (x = F/k).<br>• Вес груза, подвешенного на пружине: <b>P = m·g</b>.</p>
+            </div>
+          </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+            <ul class="progress-list"></ul>
+            <button id="resetProgressBtn" class="chip-btn" type="button">Сбросить прогресс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <script src="sim-common.js"></script>
+  <script src="sim-hooke.js"></script>
+</body>
+</html>
+<a href="melting.html">Плавление</a>

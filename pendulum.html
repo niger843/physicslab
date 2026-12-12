@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маятник — PhysicsLab</title>
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+  <a href="pendulum.html" class="active">Маятник</a>
+  <a href="hooke.html">Закон Гука</a>
+  <a href="fall.html">Падение</a>
+  <a href="melting.html">Плавление</a>
+  <a href="electricity.html">Электричество</a>
+</nav>
+      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+    </div>
+  </header>
+
+  <section class="sim-hero">
+    <div class="container">
+      <div class="sim-hero__top">
+        <span class="sim-hero__breadcrumb"><a href="index.html">Главная</a> / Эксперименты / Маятник</span>
+      </div>
+      <h1 class="sim-hero__title">Маятник</h1>
+      <p class="sim-hero__lead">
+        Потяни шарик мышью или пальцем — отпусти, и он качнётся из нового положения.
+        Крути ползунки и смотри, как меняется период.
+      </p>
+      <nav class="exp-switch">
+  <a href="pendulum.html" class="active">🕰️ Маятник</a>
+   <a href="hooke.html">🪀 Закон Гука</a>
+  <a href="fall.html">🍎 Падение</a>
+  <a href="melting.html">🧊 Плавление</a>
+  <a href="electricity.html">⚡ Электричество</a>
+</nav>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sim">
+    <div class="container">
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-panel__head">
+            <h3>Симуляция</h3>
+            <div class="sim-panel__actions">
+              <button id="resetBtn" class="chip-btn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvas" class="sim-canvas" width="720" height="480"></canvas>
+          </div>
+          <div class="sim-canvas-hint">
+            ✋ <b>Потяни шарик</b> и отпусти — он качнётся из нового положения
+          </div>
+          <div class="sim-controls">
+            <label class="control">
+              <span class="control__label">Длина нити <b><span id="lenVal">1.00</span> м</b></span>
+              <input type="range" id="lenSlider" min="0.2" max="2.5" step="0.05" value="1">
+            </label>
+            <label class="control">
+              <span class="control__label">Начальный угол <b><span id="angVal">30</span>°</b></span>
+              <input type="range" id="angSlider" min="5" max="85" step="1" value="30">
+            </label>
+            <label class="control">
+              <span class="control__label">Гравитация <b><span id="gravVal">9.8</span> м/с²</b></span>
+              <input type="range" id="gravSlider" min="1.6" max="25" step="0.1" value="9.8">
+            </label>
+          </div>
+          <div class="sim-output">
+            <span>Период:</span> <b><span id="periodLive">2.00</span> с</b>
+            <span>Формула:</span> <span>T = 2π√(L/g)</span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="task-card">
+            <div class="task" id="taskBox">
+              <span class="task__tag">Задача по теме</span>
+              <h3 id="taskTitle">…</h3>
+              <p id="taskText">…</p>
+              <div class="task__options" id="taskOptions"></div>
+              <div class="task__feedback" id="taskFeedback"></div>
+              <button class="btn btn--small task__next" id="taskNext" type="button">Следующая задача →</button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-card__head">
+              <span class="task__tag" style="margin:0">Прогресс</span>
+              <b><span id="progressDone">0</span> / <span id="progressTotal">3</span></b>
+            </div>
+               <div class="cheatsheet">
+            <h4>Шпаргалка: Маятник</h4>
+            <div class="cheatsheet__block">
+              <strong>Формула периода:</strong>
+              <p><span class="cheatsheet__formula">T = 2π√(L/g)</span></p>
+              <p><b>T</b> — период колебаний (с)<br><b>L</b> — длина нити (м)<br><b>g</b> — ускорение свободного падения (≈9,8 м/с²)<br><b>π</b> — число пи (≈3,14)</p>
+            </div>
+            <div class="cheatsheet__block">
+              <strong>Свойства:</strong>
+              <p>• Период <b>не зависит</b> от массы груза.<br>• Период прямо пропорционален корню из длины нити: <b>T ~ √L</b>.<br>• Период обратно пропорционален корню из ускорения: <b>T ~ 1/√g</b>.</p>
+            </div>
+          </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+            <ul class="progress-list"></ul>
+            <button id="resetProgressBtn" class="chip-btn" type="button">Сбросить прогресс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+     <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <script src="sim-common.js"></script>
+  <script src="sim-pendulum.js"></script>
+</body>
+</html>
+<a href="melting.html">Плавление</a>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свободное падение — PhysicsLab</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+        <a href="pendulum.html">Маятник</a>
+        <a href="hooke.html">Закон Гука</a>
+        <a href="fall.html" class="active">Падение</a>
+        <a href="melting.html">Плавление</a>
+        <a href="electricity.html">Электричество</a>
+      </nav>
+      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+    </div>
+  </header>
+
+  <section class="sim-hero">
+    <div class="container">
+      <div class="sim-hero__top">
+        <span class="sim-hero__breadcrumb"><a href="index.html">Главная</a> / Эксперименты / Свободное падение</span>
+      </div>
+      <h1 class="sim-hero__title">Свободное падение</h1>
+      <p class="sim-hero__lead">
+        Потяни шарик на любую высоту и отпусти — он полетит вниз. Резкий свайп вниз
+        даёт начальную скорость. Меняй гравитацию и смотри, как меняется время падения.
+      </p>
+     <nav class="exp-switch">
+  <a href="pendulum.html">🕰️ Маятник</a>
+  <a href="hooke.html">🪝 Закон Гука</a>
+  <a href="fall.html" class="active">🍎 Падение</a>
+  <a href="melting.html">🧊 Плавление</a>
+  <a href="electricity.html">⚡ Электричество</a>
+</nav>
+    </div>
+  </section>
+
+  <section class="sim">
+    <div class="container">
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-panel__head">
+            <h3>Симуляция</h3>
+            <div class="sim-panel__actions">
+              <button id="throwBtn" class="chip-btn" type="button">▶ Бросить</button>
+              <button id="resetBtn" class="chip-btn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvas" class="sim-canvas" width="720" height="480"></canvas>
+          </div>
+          <div class="sim-canvas-hint">
+            ✋ <b>Потяни шарик</b> вверх или вниз и отпусти. Свайп вниз при отпускании = бросок с силой
+          </div>
+          <div class="sim-controls">
+            <label class="control">
+              <span class="control__label">Высота падения h <b><span id="hVal">20</span> м</b></span>
+              <input type="range" id="hSlider" min="5" max="100" step="1" value="20">
+            </label>
+            <label class="control">
+              <span class="control__label">Гравитация g <b><span id="gVal">9.8</span> м/с²</b></span>
+              <input type="range" id="gSlider" min="1.6" max="25" step="0.1" value="9.8">
+            </label>
+          </div>
+          <div class="sim-output">
+            <span>Время:</span> <b><span id="timeLive">2.02</span> с</b>
+            <span>Скорость у земли:</span> <span><span id="velLive">19.8</span> м/с</span>
+            <span>t = √(2h/g)</span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="task-card">
+            <div class="task" id="taskBox">
+              <span class="task__tag">Задача по теме</span>
+              <h3 id="taskTitle">…</h3>
+              <p id="taskText">…</p>
+              <div class="task__options" id="taskOptions"></div>
+              <div class="task__feedback" id="taskFeedback"></div>
+              <button class="btn btn--small task__next" id="taskNext" type="button">Следующая задача →</button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-card__head">
+              <span class="task__tag" style="margin:0">Прогресс</span>
+              <b><span id="progressDone">0</span> / <span id="progressTotal">3</span></b>
+            </div>
+             <div class="cheatsheet">
+            <h4>Шпаргалка: Свободное падение</h4>
+            <div class="cheatsheet__block">
+              <strong>Формулы:</strong>
+              <p><span class="cheatsheet__formula">t = √(2h/g)</span><br>
+              <span class="cheatsheet__formula">v = g · t</span><br>
+              <span class="cheatsheet__formula">h = g · t² / 2</span></p>
+              <p><b>t</b> — время падения (с)<br><b>h</b> — высота (м)<br><b>v</b> — скорость (м/с)<br><b>g</b> — ускорение свободного падения (≈9,8 или 10 м/с²)</p>
+            </div>
+            <div class="cheatsheet__block">
+              <strong>Свойства:</strong>
+              <p>• Время падения пропорционально корню из высоты: <b>t ~ √h</b>.<br>• Если высоту увеличить в 4 раза, время увеличится в 2 раза.<br>• Скорость у земли не зависит от массы тела (при отсутствии сопротивления воздуха).</p>
+            </div>
+          </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+            <ul class="progress-list"></ul>
+            </ul>
+            <button id="resetProgressBtn" class="chip-btn" type="button">Сбросить прогресс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <script src="sim-common.js"></script>
+  <script src="sim-fall.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysicsLab — интерактивная физика для 9 класса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Дополнительные стили для обводки и адаптива -->
+  <style>
+    /* ===== БАЗОВЫЕ НАСТРОЙКИ ДЛЯ КАРТОЧЕК ===== */
+    /* Слабая обводка и тень по умолчанию */
+    .exp-card, 
+    .flow__step, 
+    .compare__item {
+      border: 2px solid rgba(15, 37, 66, 0.08); /* Очень слабый контур */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* Едва заметная тень */
+      transition: all 0.3s ease; /* Плавный переход */
+      background: #fff;
+      border-radius: var(--radius);
+    }
+
+    /* Эффект при наведении (или касании на мобильных) */
+    .exp-card:hover, 
+    .exp-card:active,
+    .flow__step:hover,
+    .flow__step:active,
+    .compare__item:hover,
+    .compare__item:active {
+      border-color: var(--accent); /* Ярко-синий контур */
+      box-shadow: 0 12px 30px rgba(62, 146, 204, 0.2); /* Выраженная синяя тень */
+      transform: translateY(-4px); /* Легкий подъем */
+    }
+
+    /* Выделенная карточка PhysicsLab в блоке сравнения */
+    .compare__item--accent {
+      background: linear-gradient(135deg, var(--navy-700), var(--blue-600));
+      border-color: var(--navy-700) !important;
+      box-shadow: 0 8px 20px rgba(19, 41, 61, 0.2);
+    }
+    .compare__item--accent:hover,
+    .compare__item--accent:active {
+      box-shadow: 0 12px 35px rgba(19, 41, 61, 0.4);
+      border-color: var(--blue-500) !important;
+    }
+    .compare__item--accent h3 { color: #fff; }
+    .compare__item--accent p { color: rgba(255,255,255,0.9); }
+
+    /* ===== БЛОК "КАК ЭТО РАБОТАЕТ" (FLOW) ===== */
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .flow__step {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .flow__num {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .flow__step h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: var(--navy-900);
+    }
+    .flow__step p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .flow__arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0 10px;
+    }
+
+    /* ===== БЛОК "ЧЕМ МЫ ОТЛИЧАЕМСЯ" ===== */
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .compare__item {
+      padding: 24px;
+    }
+    .compare__item h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .compare__item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== АДАПТИВНОСТЬ (ДЛЯ ТЕЛЕФОНОВ) ===== */
+    @media (max-width: 900px) {
+      .flow {
+        grid-template-columns: 1fr; /* В одну колонку */
+        gap: 12px;
+      }
+      .flow__arrow {
+        transform: rotate(90deg); /* Стрелки вниз */
+        padding: 8px 0;
+      }
+      .exp-card:hover, .flow__step:hover, .compare__item:hover {
+        transform: none; /* Убираем подъем на мобильных, чтобы не дергалось */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#experiments">Эксперименты</a>
+        <a href="#how">Как это работает</a>
+        <a href="#compare">Сравнение</a>
+        <a href="presentation.html">О проекте</a>
+      </nav>
+      <a href="#experiments" class="btn btn--small">Начать</a>
+    </div>
+  </header>
+
+  <!-- ===== ГЕРОЙ ===== -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <div class="badge">9 класс · физика · без установки</div>
+        <h1 class="hero__title">От «не понимаю»<br>к <em>«получилось»</em></h1>
+        <p class="hero__subtitle">
+          PhysicsLab помогает разобраться в теме через игру: тянешь шарик, крутишь
+          ползунки — видишь, как работает формула. Ошибаешься — получаешь разбор,
+          где именно и почему.
+        </p>
+        <div class="hero__actions">
+          <a href="#experiments" class="btn">Выбрать эксперимент</a>
+          <a href="#how" class="btn btn--ghost">Как это работает →</a>
+        </div>
+        <div class="hero__stats">
+          <div><strong>5 экспериментов</strong><span>маятник, пружина, падение...</span></div>
+          <div><strong>Пошаговый разбор</strong><span>где ошибся и почему</span></div>
+          <div><strong>Программа РБ</strong><span>9 класс, физика</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="chat__bubble chat__bubble--bot">
+              Привет! Я PhysicsLab. Помогу разобраться в физике через игру.
+            </div>
+            <div class="chat__bubble chat__bubble--bot">
+              <strong>Что будем изучать?</strong>
+              <div class="chat__chips">
+                <span class="active">Маятник</span><span>Закон Гука</span><span>Падение</span>
+              </div>
+            </div>
+            <div class="chat__bubble chat__bubble--user">Выбрать эксперимент →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЭКСПЕРИМЕНТЫ ===== -->
+  <section id="experiments" class="section">
+    <div class="container">
+      <span class="section__label">Эксперименты</span>
+      <h2 class="section__title">Выбери, с чего начать</h2>
+      <p class="section__lead">
+        Каждый эксперимент — это симуляция с ручным управлением: тяни шарик,
+        крути ползунки — и сразу видишь физику. Затем задача и пошаговый разбор.
+      </p>
+      
+      <!-- Сетка карточек -->
+      <div class="exp-grid">
+        <a href="pendulum.html" class="exp-card">
+          <div class="exp-card__icon">🕰️</div>
+          <h3>Маятник</h3>
+          <p>Период, длина нити, гравитация. Потяни шарик и отпусти — он качнётся из этого положения.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        <a href="hooke.html" class="exp-card">
+          <div class="exp-card__icon">🪀</div>
+          <h3>Закон Гука</h3>
+          <p>Сила упругости, жёсткость, удлинение. Потяни груз вниз — пружина растянется и заколеблется.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        <a href="fall.html" class="exp-card">
+          <div class="exp-card__icon">🍎</div>
+          <h3>Свободное падение</h3>
+          <p>Ускорение, высота, время полёта. Потяни шарик вверх и отпусти — он полетит вниз.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        <a href="melting.html" class="exp-card">
+          <div class="exp-card__icon">🧊</div>
+          <h3>Плавление</h3>
+          <p>Нагревай лёд — он плавится при 0 °C, вода греется и кипит при 100 °C.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+        <a href="electricity.html" class="exp-card">
+          <div class="exp-card__icon">⚡</div>
+          <h3>Электричество</h3>
+          <p>Закон Ома, напряжение, сила тока. Соединяй резисторы и смотри на результат.</p>
+          <span class="exp-card__link">Открыть эксперимент</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАК ЭТО РАБОТАЕТ ===== -->
+  <section id="how" class="section" style="padding-top:0">
+    <div class="container">
+      <span class="section__label">Как это работает</span>
+      <h2 class="section__title">Симуляция → задача → разбор → прогресс</h2>
+      
+      <div class="flow">
+        <div class="flow__step">
+          <span class="flow__num">01</span>
+          <h3>Симуляция</h3>
+          <p>Тянешь шарик, крутишь ползунки — объект сразу реагирует.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        
+        <div class="flow__step">
+          <span class="flow__num">02</span>
+          <h3>Задача</h3>
+          <p>Решаешь задачу по теме сам, без подсказок.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        
+        <div class="flow__step">
+          <span class="flow__num">03</span>
+          <h3>Разбор</h3>
+          <p>Ошибся — пошагово объясняем, где и почему.</p>
+        </div>
+        <div class="flow__arrow">→</div>
+        
+        <div class="flow__step">
+          <span class="flow__num">04</span>
+          <h3>Прогресс</h3>
+          <p>Видишь освоенные темы и пробелы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== СРАВНЕНИЕ ===== -->
+  <section id="compare" class="section" style="padding-top:0">
+    <div class="container">
+      <span class="section__label">Честно</span>
+      <h2 class="section__title">Чем мы отличаемся</h2>
+      
+      <div class="compare">
+        <div class="compare__item">
+          <h3>PhET</h3>
+          <p>Отличные симуляции, но на английском, не привязаны к программе РБ, нет разбора задач.</p>
+        </div>
+        <div class="compare__item">
+          <h3>ЯКласс</h3>
+          <p>Огромная база, но российская программа, фокус на решении, а не на опытах.</p>
+        </div>
+        <div class="compare__item">
+          <h3>Физикон</h3>
+          <p>Виртуальные лабораторные, но B2B для школ, платно и не под Беларусь.</p>
+        </div>
+        <div class="compare__item compare__item--accent">
+          <h3>PhysicsLab</h3>
+          <p>5 интерактивных лабораторий + пошаговый разбор + программа Беларуси.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container cta__inner">
+      <h2>Готов разобраться в физике?</h2>
+      <p>Открой любой эксперимент, потяни шарик — и посмотри, как физика оживает.</p>
+      <a href="#experiments" class="btn btn--large">Выбрать эксперимент</a>
+      <span class="cta__note">Бесплатно · 5 экспериментов · 9 класс</span>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </div>
+      <p>Учебный проект · 2026 · Минск</p>
+      <p class="footer__small">Space Grotesk + Inter · Classic Blue</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
