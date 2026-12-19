@@ -7,154 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
   <link rel="stylesheet" href="style.css">
-   <link rel="manifest" href="manifest.json">
-  
-  <style>
-    /* ===== СТИЛИ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ===== */
-    body {
-      background-color: #0A1A2F !important;
-      color: #FFFFFF !important;
-    }
-    h1, h2, h3 { color: #FFFFFF !important; }
-    p { color: #A8CBE8 !important; }
-
-    /* Главный экран (Hero) */
-    .hero {
-      padding: 100px 0 80px;
-      background: radial-gradient(circle at 70% 30%, rgba(62,146,204,0.15), transparent 50%), #0A1A2F;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    /* Сетка: текст слева, картинка справа */
-    .hero__inner {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr; /* Текст чуть шире картинки */
-      gap: 60px;
-      align-items: center;
-    }
-
-    /* Текстовая часть */
-    .hero__text {
-      position: relative;
-      z-index: 2;
-    }
-    
-    .hero__subtitle {
-      color: #A8CBE8 !important;
-      font-size: 18px;
-      line-height: 1.6;
-      margin-bottom: 32px;
-      max-width: 520px;
-    }
-
-    .hero__actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .hero__stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    .hero__stats div strong {
-      display: block;
-      color: #fff;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-    .hero__stats div span {
-      color: #A8CBE8;
-      font-size: 13px;
-    }
-
-    /* Правая часть (Картинка) */
-    .hero__visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-
-    .physics-image {
-      width: 100%;
-      max-width: 450px;
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      border: 1px solid rgba(62,146,204,0.3);
-      object-fit: cover;
-      animation: float 6s ease-in-out infinite;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Свечение позади картинки */
-    .hero__visual::before {
-      content: '';
-      position: absolute;
-      width: 80%;
-      height: 80%;
-      background: var(--blue-500);
-      filter: blur(100px);
-      opacity: 0.3;
-      z-index: 1;
-      border-radius: 50%;
-    }
-
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
-    }
-
-    /* Адаптив для телефонов и планшетов */
-    @media (max-width: 900px) {
-      .hero {
-        padding: 60px 0 40px;
-      }
-      .hero__inner {
-        grid-template-columns: 1fr; /* В одну колонку */
-        gap: 40px;
-        text-align: center;
-      }
-      .hero__visual {
-        order: -1; /* Картинка встает ПЕРЕД текстом на телефоне */
-        max-width: 350px;
-        margin: 0 auto;
-      }
-      .hero__subtitle {
-        margin: 0 auto 32px;
-      }
-      .hero__actions {
-        justify-content: center;
-      }
-      .hero__stats {
-        grid-template-columns: 1fr;
-        text-align: left;
-        max-width: 300px;
-        margin: 0 auto;
-      }
-    }
-  </style>
 </head>
 <body>
 
-   <!-- ===== НАВИГАЦИЯ ===== -->
+  <!-- ===== НАВИГАЦИЯ ===== -->
   <header class="nav">
     <div class="container nav__inner">
       <a href="index.html" class="logo">
         <span class="logo__icon">⚛</span>
         <span class="logo__text">PhysicsLab</span>
       </a>
-      
+
       <nav class="nav__links">
         <div class="nav__dropdown">
           <button class="nav__dropdown-btn">Эксперименты ▾</button>
@@ -177,11 +41,10 @@
       </div>
     </div>
   </header>
+
   <!-- ===== ГЕРОЙ ===== -->
   <section class="hero" id="top">
     <div class="container hero__inner">
-      
-      <!-- Левая колонка: Текст -->
       <div class="hero__text">
         <div class="badge">9 класс · физика · без установки</div>
         <h1 class="hero__title">От «не понимаю»<br>к <em>«получилось»</em></h1>
@@ -198,12 +61,9 @@
           <div><strong>Программа РБ</strong><span>9 класс, физика</span></div>
         </div>
       </div>
-
-      <!-- Правая колонка: Картинка (тут я вставил ту картинку с доски, что была у вас внизу) -->
       <div class="hero__visual">
         <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop" alt="Физика" class="physics-image">
       </div>
-
     </div>
   </section>
 
@@ -215,7 +75,7 @@
       <p class="section__lead">
         Каждый эксперимент — это симуляция с ручным управлением: тяни шарик, крути ползунки — и сразу видишь физику. Затем задача и пошаговый разбор.
       </p>
-      
+
       <div class="exp-grid">
         <a href="pendulum.html" class="exp-card">
           <div class="exp-card__icon">🕰️</div>
