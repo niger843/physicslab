@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шпаргалки — PhysicsLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      localStorage.setItem('physicslab_cheatsheets_visited', 'true');
+    });
+  </script>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      <nav class="nav__links">
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-btn">Эксперименты ▾</button>
+          <div class="nav__dropdown-content">
+            <a href="pendulum.html">🕰️ Маятник</a>
+            <a href="hooke.html">🪀 Закон Гука</a>
+            <a href="fall.html">🍎 Свободное падение</a>
+            <a href="melting.html">🧊 Плавление</a>
+            <a href="electricity.html">⚡ Электричество</a>
+          </div>
+        </div>
+        <a href="achievements.html">Достижения</a>
+        <a href="cheatsheets.html" class="active">Шпаргалки</a>
+      </nav>
+       <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="themeToggle" class="theme-toggle" title="Переключить тему">☀️</button>
+        <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+      </div>
+  </header>
+
+  <section class="sim-hero">
+    <div class="container">
+      <h1 class="sim-hero__title">Все формулы и шпаргалки</h1>
+      <p class="sim-hero__lead">Полный справочник по физике для 9 класса. Формулы, определения, законы и свойства — всё в одном месте.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+
+        <!-- 1. Маятник -->
+        <div class="cheat-card">
+          <h3>🕰️ Маятник</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Период математического маятника:</p>
+          <div class="formula">T = 2π√(L/g)</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Частота колебаний:</p>
+          <div class="formula">ν = 1/T</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Циклическая частота:</p>
+          <div class="formula">ω = 2πν = 2π/T</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Период не зависит от массы груза, пропорционален √L и обратно пропорционален √g.</p>
+        </div>
+
+        <!-- 2. Закон Гука -->
+        <div class="cheat-card">
+          <h3>🪀 Закон Гука</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Сила упругости:</p>
+          <div class="formula">F = k · x</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Жёсткость:</p>
+          <div class="formula">k = F / x</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Вес тела:</p>
+          <div class="formula">P = m · g</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Сила упругости прямо пропорциональна удлинению. При постоянной силе x ~ 1/k.</p>
+        </div>
+
+        <!-- 3. Свободное падение -->
+        <div class="cheat-card">
+          <h3>🍎 Свободное падение</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Время падения:</p>
+          <div class="formula">t = √(2h/g)</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Скорость у земли:</p>
+          <div class="formula">v = √(2gh)</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Путь при падении:</p>
+          <div class="formula">h = g · t² / 2</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Скорость в момент t:</p>
+          <div class="formula">v = g · t</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Время падения пропорционально √h. При увеличении высоты в 4 раза время растёт в 2 раза.</p>
+        </div>
+
+        <!-- 4. Электричество -->
+        <div class="cheat-card">
+          <h3>⚡ Электричество</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Закон Ома для участка цепи:</p>
+          <div class="formula">I = U / R</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Мощность тока:</p>
+          <div class="formula">P = U · I</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Работа тока:</p>
+          <div class="formula">A = U · I · t</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Сопротивление проводника:</p>
+          <div class="formula">R = ρ · L / S</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Последовательное соединение:</p>
+          <div class="formula">R = R₁ + R₂</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Параллельное соединение:</p>
+          <div class="formula">1/R = 1/R₁ + 1/R₂</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> При последовательном I везде одинакова, U складывается. При параллельном U одинаково, I складывается.</p>
+        </div>
+
+        <!-- 5. Плавление -->
+        <div class="cheat-card">
+          <h3>🧊 Плавление и кипение</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Нагрев вещества:</p>
+          <div class="formula">Q = c · m · Δt</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Плавление:</p>
+          <div class="formula">Q = λ · m</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Парообразование:</p>
+          <div class="formula">Q = L · m</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Теплота сгорания топлива:</p>
+          <div class="formula">Q = q · m</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Во время плавления температура не меняется. Лёд плавится при 0 °C, вода кипит при 100 °C.</p>
+        </div>
+
+        <!-- 6. Динамика и кинематика -->
+        <div class="cheat-card">
+          <h3>🏃 Кинематика и динамика</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Скорость при равномерном движении:</p>
+          <div class="formula">v = S / t</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Ускорение:</p>
+          <div class="formula">a = (v - v₀) / t</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Путь при равноускоренном движении:</p>
+          <div class="formula">S = v₀t + at²/2</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Второй закон Ньютона:</p>
+          <div class="formula">F = m · a</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Импульс тела:</p>
+          <div class="formula">p = m · v</div>
+        </div>
+
+        <!-- 7. Энергия и работа -->
+        <div class="cheat-card">
+          <h3>💪 Работа и энергия</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Механическая работа:</p>
+          <div class="formula">A = F · S · cos α</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Мощность:</p>
+          <div class="formula">N = A / t</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Кинетическая энергия:</p>
+          <div class="formula">Eк = m v² / 2</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Потенциальная энергия:</p>
+          <div class="formula">Eп = m · g · h</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Закон сохранения энергии:</p>
+          <div class="formula">Eк + Eп = const</div>
+        </div>
+
+        <!-- 8. Плотность и давление -->
+        <div class="cheat-card">
+          <h3>🌊 Плотность и давление</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Плотность вещества:</p>
+          <div class="formula">ρ = m / V</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Давление:</p>
+          <div class="formula">p = F / S</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Давление жидкости:</p>
+          <div class="formula">p = ρ · g · h</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Сила Архимеда:</p>
+          <div class="formula">Fₐ = ρ · g · V</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Условие плавания тел:</p>
+          <div class="formula">Fₐ = m · g</div>
+        </div>
+
+        <!-- 9. Тепловые явления -->
+        <div class="cheat-card">
+          <h3>🔥 Тепловые явления</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">КПД теплового двигателя:</p>
+          <div class="formula">η = (Qн - Qх) / Qн · 100%</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Уравнение теплового баланса:</p>
+          <div class="formula">Qотд = Qпол</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Теплопроводность (пример):</p>
+          <div class="formula">Q = λ · m</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Тепло всегда переходит от более нагретого тела к менее нагретому.</p>
+        </div>
+
+        <!-- 10. Оптика -->
+        <div class="cheat-card">
+          <h3>🔍 Оптика</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Закон отражения:</p>
+          <div class="formula">α = β</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Показатель преломления:</p>
+          <div class="formula">n = sin α / sin β</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Скорость света:</p>
+          <div class="formula">c ≈ 3 · 10⁸ м/с</div>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;"><strong>Свойства:</strong> Угол падения равен углу отражения. Свет преломляется при переходе из одной среды в другую.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+<script src="sim-common.js"></script>
+</body>
+</html>

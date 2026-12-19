@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои достижения — PhysicsLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .badge-locked {
+      border-style: dashed !important;
+      border-color: var(--line) !important;
+    }
+    .badge-locked .exp-card__icon {
+      filter: grayscale(1);
+      opacity: 0.35;
+    }
+    .badge-locked h3,
+    .badge-locked p {
+      color: var(--text-muted) !important;
+    }
+    .exp-card[id^="badge-"] {
+      transition: opacity 0.3s ease, border-color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚛</span>
+        <span class="logo__text">PhysicsLab</span>
+      </a>
+      
+      <nav class="nav__links">
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-btn">Эксперименты ▾</button>
+          <div class="nav__dropdown-content">
+            <a href="pendulum.html">🕰️ Маятник</a>
+            <a href="hooke.html">🪀 Закон Гука</a>
+            <a href="fall.html">🍎 Свободное падение</a>
+            <a href="melting.html">🧊 Плавление</a>
+            <a href="electricity.html">⚡ Электричество</a>
+          </div>
+        </div>
+        <a href="achievements.html" class="active">Достижения</a>
+        <a href="cheatsheets.html">Шпаргалки</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="themeToggle" class="theme-toggle" title="Переключить тему">☀️</button>
+        <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== ЗАГОЛОВОК ===== -->
+  <section class="sim-hero">
+    <div class="container">
+      <h1 class="sim-hero__title">Твои достижения</h1>
+      <p class="sim-hero__lead">Здесь хранится история твоих успехов. Чем больше лабораторий пройдено и опытов проведено — тем больше наград!</p>
+    </div>
+  </section>
+
+  <!-- ===== СЕТКА ДОСТИЖЕНИЙ ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="exp-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+
+        <div class="exp-card" id="badge-1" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #E67E22;">🥇</div>
+          <h3>Первый шаг</h3>
+          <p>Реши первую задачу в любой лаборатории.</p>
+        </div>
+
+        <div class="exp-card" id="badge-2" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #C0392B;">🔥</div>
+          <h3>Безошибочная серия</h3>
+          <p>Пройди все задачи одной лаборатории без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-3" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #27AE60;">👑</div>
+          <h3>Абсолютный чемпион</h3>
+          <p>Пройди все 5 лабораторий и собери все темы.</p>
+        </div>
+
+        <div class="exp-card" id="badge-4" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #2980B9;">🕰️</div>
+          <h3>Мастер маятника</h3>
+          <p>Пройди все задачи лаборатории «Маятник» без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-5" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #8E44AD;">🪀</div>
+          <h3>Гуру Гука</h3>
+          <p>Пройди все задачи лаборатории «Закон Гука» без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-6" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #D35400;">🍎</div>
+          <h3>Повелитель падения</h3>
+          <p>Пройди все задачи лаборатории «Свободное падение» без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-7" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #16A085;">🧊</div>
+          <h3>Криоген</h3>
+          <p>Пройди все задачи лаборатории «Плавление» без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-8" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #F1C40F;">⚡</div>
+          <h3>Электрик</h3>
+          <p>Пройди все задачи лаборатории «Электричество» без ошибок.</p>
+        </div>
+
+        <div class="exp-card" id="badge-9" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #2C3E50;">🎓</div>
+          <h3>Выпускник</h3>
+          <p>Пройди все 5 лабораторий. Ты готов к экзамену!</p>
+        </div>
+
+        <!-- Новые достижения -->
+        <div class="exp-card" id="badge-10" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #1ABC9C;">🔬</div>
+          <h3>Исследователь</h3>
+          <p>Проведи опыт и подвигай ползунки в любой лаборатории.</p>
+        </div>
+
+        <div class="exp-card" id="badge-11" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #3498DB;">🎯</div>
+          <h3>Меткий выстрел</h3>
+          <p>Брось шарик с силой в лаборатории «Свободное падение».</p>
+        </div>
+
+        <div class="exp-card" id="badge-12" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #9B59B6;">🪢</div>
+          <h3>Натянутая струна</h3>
+          <p>Натяни нить маятника мышью до максимума.</p>
+        </div>
+
+        <div class="exp-card" id="badge-13" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #E74C3C;">🧪</div>
+          <h3>Алхимик</h3>
+          <p>Расплавь лёд и доведи воду до кипения.</p>
+        </div>
+
+        <div class="exp-card" id="badge-14" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #F39C12;">🔌</div>
+          <h3>Сборщик цепи</h3>
+          <p>Собери цепь с двумя резисторами параллельно.</p>
+        </div>
+
+        <div class="exp-card" id="badge-15" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #2ECC71;">🎣</div>
+          <h3>Мастер Гука</h3>
+          <p>Растяни пружину до максимума в лаборатории Гука.</p>
+        </div>
+
+        <div class="exp-card" id="badge-16" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #34495E;">📚</div>
+          <h3>Теоретик</h3>
+          <p>Открой страницу «Шпаргалки» и изучи формулы.</p>
+        </div>
+
+        <div class="exp-card" id="badge-17" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #D35400;">🧩</div>
+          <h3>Половина пути</h3>
+          <p>Пройди 3 лаборатории из 5.</p>
+        </div>
+
+        <div class="exp-card" id="badge-18" style="text-align: center; align-items: center;">
+          <div class="exp-card__icon" style="font-size: 40px; background: #8E44AD;">🌟</div>
+          <h3>Светлая сторона</h3>
+          <p>Переключи тему на светлую.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo"><span class="logo__icon">⚛</span><span class="logo__text">PhysicsLab</span></div>
+      <p>Учебный проект · 2026 · Минск</p>
+    </div>
+  </footer>
+
+  <script src="sim-common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const progress = JSON.parse(localStorage.getItem('physicslab_progress') || '[]');
+      const setBadge = (id, condition) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('badge-locked', !condition);
+      };
+
+      // Старые бейджи
+      setBadge('badge-1', progress.length > 0);
+      setBadge('badge-2', ['pendulum','hooke','fall','melting','electricity'].some(id => localStorage.getItem(`physicslab_task_cert_${id}`) === 'true'));
+      setBadge('badge-3', localStorage.getItem('physicslab_full_cert_shown') === 'true');
+      setBadge('badge-4', localStorage.getItem('physicslab_task_cert_pendulum') === 'true');
+      setBadge('badge-5', localStorage.getItem('physicslab_task_cert_hooke') === 'true');
+      setBadge('badge-6', localStorage.getItem('physicslab_task_cert_fall') === 'true');
+      setBadge('badge-7', localStorage.getItem('physicslab_task_cert_melting') === 'true');
+      setBadge('badge-8', localStorage.getItem('physicslab_task_cert_electricity') === 'true');
+      setBadge('badge-9', progress.length === 5);
+
+      // Новые бейджи
+      setBadge('badge-10', localStorage.getItem('physicslab_explored') === 'true');
+      setBadge('badge-11', localStorage.getItem('physicslab_throwed') === 'true');
+      setBadge('badge-12', localStorage.getItem('physicslab_stretched') === 'true');
+      setBadge('badge-13', localStorage.getItem('physicslab_boiled') === 'true');
+      setBadge('badge-14', localStorage.getItem('physicslab_circuit_parallel') === 'true');
+      setBadge('badge-15', localStorage.getItem('physicslab_hooke_max') === 'true');
+      setBadge('badge-16', localStorage.getItem('physicslab_cheatsheet_opened') === 'true');
+      setBadge('badge-17', progress.length >= 3);
+      setBadge('badge-18', localStorage.getItem('theme') === 'light');
+    });
+  </script>
+</body>
+</html>

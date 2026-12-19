@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
+   <link rel="manifest" href="manifest.json">
   
   <style>
     /* ===== СТИЛИ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ===== */
@@ -146,22 +147,36 @@
 </head>
 <body>
 
-  <!-- ===== НАВИГАЦИЯ ===== -->
+   <!-- ===== НАВИГАЦИЯ ===== -->
   <header class="nav">
     <div class="container nav__inner">
       <a href="index.html" class="logo">
         <span class="logo__icon">⚛</span>
         <span class="logo__text">PhysicsLab</span>
       </a>
+      
       <nav class="nav__links">
-        <a href="#experiments" class="active">Эксперименты</a>
-        <a href="#how">Как это работает</a>
-        <a href="#compare">Сравнение</a>
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-btn">Эксперименты ▾</button>
+          <div class="nav__dropdown-content">
+            <a href="pendulum.html">🕰️ Маятник</a>
+            <a href="hooke.html">🪀 Закон Гука</a>
+            <a href="fall.html">🍎 Свободное падение</a>
+            <a href="melting.html">🧊 Плавление</a>
+            <a href="electricity.html">⚡ Электричество</a>
+          </div>
+        </div>
+        <a href="achievements.html">Достижения</a>
+        <a href="cheatsheets.html">Шпаргалки</a>
+        <a href="presentation.html">О проекте</a>
       </nav>
-      <a href="#experiments" class="btn btn--small">Начать</a>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="themeToggle" class="theme-toggle" title="Переключить тему">☀️</button>
+        <a href="#experiments" class="btn btn--small">Начать</a>
+      </div>
     </div>
   </header>
-
   <!-- ===== ГЕРОЙ ===== -->
   <section class="hero" id="top">
     <div class="container hero__inner">

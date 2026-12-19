@@ -6,23 +6,37 @@
   <title>Закон Гука — PhysicsLab</title>
   
   <link rel="stylesheet" href="style.css">
+   <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
+ <!-- ===== НАВИГАЦИЯ ===== -->
   <header class="nav">
     <div class="container nav__inner">
       <a href="index.html" class="logo">
         <span class="logo__icon">⚛</span>
         <span class="logo__text">PhysicsLab</span>
       </a>
-     <nav class="nav__links">
-  <a href="pendulum.html" >Маятник</a>
-  <a href="hooke.html" class="active">Закон Гука</a>
-  <a href="fall.html">Падение</a>
-  <a href="melting.html">Плавление</a>
-  <a href="electricity.html">Электричество</a>
-</nav>
-      <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+      
+      <nav class="nav__links">
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-btn">Эксперименты ▾</button>
+          <div class="nav__dropdown-content">
+            <a href="pendulum.html">🕰️ Маятник</a>
+            <a href="hooke.html">🪀 Закон Гука</a>
+            <a href="fall.html">🍎 Свободное падение</a>
+            <a href="melting.html">🧊 Плавление</a>
+            <a href="electricity.html">⚡ Электричество</a>
+          </div>
+        </div>
+        <a href="achievements.html">Достижения</a>
+        <a href="cheatsheets.html">Шпаргалки</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="themeToggle" class="theme-toggle" title="Переключить тему">☀️</button>
+        <a href="index.html" class="btn btn--small btn--ghost">← На главную</a>
+      </div>
     </div>
   </header>
 
